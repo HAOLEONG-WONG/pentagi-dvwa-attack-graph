@@ -1,0 +1,113 @@
+{
+  "document_metadata": {
+    "title": "Model Selection Decision Record",
+    "author": "WONG HAO LEONG",
+    "student_id": "24004613",
+    "course": "WIC2007",
+    "task": "Task 1a - Model Selection & Justification",
+    "date": "2026-05-22"
+  },
+
+  "selected_model": {
+    "model_name": "gpt-oss-120b",
+    "provider": "OpenRouter",
+    "model_id": "openai/gpt-oss-120b",
+    "architecture": "Transformer Decoder, 120 Billion Parameters",
+    "pricing": {
+      "input_token_cost_per_1m_usd": 0.039,
+      "output_token_cost_per_1m_usd": 0.18,
+      "blended_cost_per_1m_usd": 0.1095,
+      "budget_threshold_usd": 1.00,
+      "within_budget": true,
+      "evidence_source": "OpenRouter Model Catalog — https://openrouter.ai/openai/gpt-oss-120b",
+      "evidence_retrieved_date": "2026-05-22"
+    },
+    "context_window": {
+      "size_tokens": 131072,
+      "size_label": "131K tokens (~100,000 words)",
+      "sufficient_for_security_audit": true,
+      "rationale": "131K tokens accommodates full DVWA source code (~15K tokens), multi-turn agent dialogue history (~20K tokens), HTTP request/response logs (~30K tokens), and intermediate reasoning chains (~30K tokens) with headroom to spare."
+    }
+  },
+
+  "evaluation_criteria": {
+    "cost_compliance": {
+      "status": "PASS",
+      "detail": "Input: $0.039/1M, Output: $0.18/1M — both well below the mandatory $1.00/1M ceiling. Blended cost of ~$0.11/1M is among the lowest available for a 100B+ parameter model."
+    },
+    "context_window_adequacy": {
+      "status": "PASS",
+      "detail": "131K token window handles verbose PHP source files, HTTP logs, SQLi payloads, and multi-turn agent history without truncation risk."
+    },
+    "reasoning_capability": {
+      "status": "PASS",
+      "detail": "At 120B parameters, gpt-oss-120b provides strong chain-of-thought depth required to trace multi-step vulnerabilities (e.g., reflected XSS through input sanitisation gaps, SQL injection via unsanitised query parameters)."
+    },
+    "instruction_following": {
+      "status": "PASS",
+      "detail": "The model reliably follows structured JSON output prompts, which is critical for the agent's tool-call schema and structured vulnerability reporting."
+    },
+    "throughput_and_latency": {
+      "status": "PASS",
+      "detail": "p50 latency of 0.51s and throughput of 14.0 tok/s (via DekaLLM endpoint) are acceptable for an agentic security audit workflow where response quality outweighs streaming speed."
+    }
+  },
+
+  "embedding_model": {
+    "model_name": "Qwen3 Embedding 8B",
+    "provider": "OpenRouter / Nebius Token Factory",
+    "model_id": "qwen/qwen3-embedding-8b",
+    "architecture": "Encoder-based embedding model, 8 Billion Parameters",
+    "pricing": {
+      "input_token_cost_per_1m_usd": 0.01,
+      "output_token_cost_per_1m_usd": 0.00,
+      "budget_threshold_usd": 1.00,
+      "within_budget": true,
+      "evidence_source": "OpenRouter Model Catalog — https://openrouter.ai/qwen/qwen3-embedding-8b",
+      "evidence_retrieved_date": "2026-05-22"
+    },
+    "context_window": {
+      "size_tokens": 32768,
+      "size_label": "32K tokens",
+      "sufficient_for_security_audit": true,
+      "rationale": "32K token context is sufficient for embedding individual source files, HTTP request/response chunks, or audit log segments for semantic retrieval."
+    },
+    "use_case": "Semantic similarity search over DVWA source code snippets and vulnerability knowledge base. Enables retrieval-augmented generation (RAG) to surface relevant CWE/CVE references during agent reasoning.",
+    "justification": "At $0.01/1M input tokens with zero output cost, Qwen3 Embedding 8B is the most cost-efficient choice. Its 8B parameter scale delivers strong multilingual and code-aware embeddings, outperforming smaller alternatives (e.g., bge-m3) on code-semantic tasks while costing the same per token."
+  },
+
+  "rejected_alternatives": [
+    {
+      "model": "Mistral Small 4",
+      "rejection_reason": "Input cost $0.15/1M is higher than gpt-oss-120b ($0.039/1M). While within budget, the smaller parameter count offers less reasoning depth for complex multi-hop vulnerability chains."
+    },
+    {
+      "model": "Qwen3.5-9B",
+      "rejection_reason": "9B parameter scale provides insufficient reasoning depth compared to the 120B gpt-oss-120b for multi-step vulnerability analysis, despite comparable context window and similar pricing."
+    },
+    {
+      "model": "openai/gpt-4o",
+      "rejection_reason": "Input cost $2.50/1M — exceeds the mandatory $1.00/1M budget ceiling by 150%."
+    },
+    {
+      "embedding_model": "Text Embedding 3 Small",
+      "rejection_reason": "Input cost $0.02/1M — twice the cost of Qwen3 Embedding 8B. Also limited to 8K context vs Qwen3's 32K, reducing suitability for longer code file embeddings."
+    },
+    {
+      "embedding_model": "bge-m3",
+      "rejection_reason": "Also priced at $0.01/1M but limited to 8K context window. Qwen3 Embedding 8B's 32K context provides a significant advantage for embedding larger source file chunks."
+    }
+  ],
+
+  "session_safeguards": {
+    "session_token_budget_usd": 0.50,
+    "kill_switch_threshold_usd": 0.45,
+    "monitoring": "Token usage logged per agent turn; session terminated automatically if cumulative cost exceeds kill-switch threshold."
+  },
+
+  "final_decision": "APPROVED — gpt-oss-120b selected as primary reasoning model and Qwen3 Embedding 8B selected as the embedding model for the DVWA automated security audit agent.",
+  "approver": "WONG HAO LEONG (24004613)",
+  "notes": {
+    "graphiti_model": "Graphiti service uses MODEL_NAME (default: gpt-5-mini) independently of the main model selection. This value is constrained to OpenAI-compatible models. It only used internally by the Graphiti graph service,, while gpt-oss-120b is the primary agent model"
+  }
+}
