@@ -1,0 +1,130 @@
+simple:
+  model: "openai/gpt-oss-120b:free"
+  temperature: 0.6
+  top_p: 0.95
+  n: 1
+  max_tokens: 4000
+  price:
+    input: 0.039
+    output: 0.19
+
+simple_json:
+  model: "openai/gpt-oss-120b:free"
+  temperature: 0.7
+  top_p: 1.0
+  n: 1
+  max_tokens: 4000
+  json: true
+  price:
+    input: 0.039
+    output: 0.19
+
+primary_agent:
+  model: "openai/gpt-oss-120b:free"
+  temperature: 0.7
+  top_p: 0.95
+  n: 1
+  max_tokens: 6000
+  price:
+    input: 0.039
+    output: 0.19
+
+assistant:
+  model: "openai/gpt-oss-120b:free"
+  temperature: 0.7
+  top_p: 0.95
+  n: 1
+  max_tokens: 6000
+  price:
+    input: 0.039
+    output: 0.19
+
+generator:
+  model: "openai/gpt-oss-120b:free"
+  temperature: 0.7
+  top_p: 0.95
+  n: 1
+  max_tokens: 12000
+  price:
+    input: 0.039
+    output: 0.19
+
+refiner:
+  model: "openai/gpt-oss-120b:free"
+  temperature: 0.7
+  top_p: 0.95
+  n: 1
+  max_tokens: 10000
+  price:
+    input: 0.039
+    output: 0.19
+
+adviser:
+  model: "openai/gpt-oss-120b:free"
+  temperature: 0.7
+  top_p: 0.95
+  n: 1
+  max_tokens: 6000
+  price:
+    input: 0.039
+    output: 0.19
+
+reflector:
+  model: "openai/gpt-oss-120b:free"
+  temperature: 0.8
+  top_p: 1.0
+  n: 1
+  max_tokens: 4000
+  price:
+    input: 0.039
+    output: 0.19
+
+searcher:
+  model: "openai/gpt-oss-120b:free"
+  temperature: 0.7
+  top_p: 0.95
+  n: 1
+  max_tokens: 4000
+  price:
+    input: 0.039
+    output: 0.19
+
+enricher:
+  model: "openai/gpt-oss-120b:free"
+  temperature: 0.95
+  top_p: 1.0
+  n: 1
+  max_tokens: 6000
+  price:
+    input: 0.039
+    output: 0.19
+
+coder:
+  model: "openai/gpt-oss-120b:free"
+  temperature: 0.2
+  top_p: 0.5
+  n: 1
+  max_tokens: 8000
+  price:
+    input: 0.039
+    output: 0.19
+
+installer:
+  model: "openai/gpt-oss-120b:free"
+  temperature: 0.2
+  top_p: 0.5
+  n: 1
+  max_tokens: 4000
+  price:
+    input: 0.039
+    output: 0.19
+
+pentester:
+  model: "openai/gpt-oss-120b:free"
+  temperature: 0.7
+  top_p: 0.95
+  n: 1
+  max_tokens: 6000
+  price:
+    input: 0.039
+    output: 0.19
