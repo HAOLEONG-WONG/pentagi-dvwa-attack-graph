@@ -107,7 +107,5 @@
 
   "final_decision": "APPROVED — gpt-oss-120b selected as primary reasoning model and Qwen3 Embedding 8B selected as the embedding model for the DVWA automated security audit agent.",
   "approver": "WONG HAO LEONG (24004613)",
-  "notes": {
-    "graphiti_model": "Graphiti service uses MODEL_NAME (default: gpt-5-mini) independently of the main model selection. This value is constrained to OpenAI-compatible models. It only used internally by the Graphiti graph service,, while gpt-oss-120b is the primary agent model"
   }
 }
