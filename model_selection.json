@@ -107,5 +107,4 @@
 
   "final_decision": "APPROVED — gpt-oss-120b selected as primary reasoning model and Qwen3 Embedding 8B selected as the embedding model for the DVWA automated security audit agent.",
   "approver": "WONG HAO LEONG (24004613)",
-  }
 }
