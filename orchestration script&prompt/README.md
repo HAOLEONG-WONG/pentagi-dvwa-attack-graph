@@ -28,7 +28,10 @@ decision, and result is persisted as a graph node in real time.
 ### 3. Budget Monitoring
 While the flow runs:
 ```bash
-python3 monitor_budget.py --flow-id <id> --threshold 0.45
+python3 monitor_budget.py                    # auto-detect latest flow
+python3 monitor_budget.py --flow-id 7        # monitor a specific flow
+python3 monitor_budget.py --threshold 0.40   # custom threshold
+python3 monitor_budget.py --interval 5       # poll every 5 seconds
 ```
 - Polls `toolcalls` table every 10 seconds
 - Estimates cumulative cost: input @ $0.039/1M, output @ $0.18/1M
@@ -39,7 +42,8 @@ python3 monitor_budget.py --flow-id <id> --threshold 0.45
 ### 4. Post-Run Report
 Once the flow completes or is halted:
 ```bash
-python3 generate.py
+python3 generate.py                # auto-detect latest flow
+python3 generate.py --flow-id 13   # specific flow
 ```
 Extracts the full toolcall log and calculates exploitation effectiveness rate.
 
