@@ -168,4 +168,4 @@ PentAGI · DVWA · Neo4j 5.26 · Graphiti · PostgreSQL (pgvector) · Docker Com
 
 ## License
 
-Add a license of your choice (for example MIT) if you want others to reuse the code. DVWA and PentAGI keep their own licenses.
+This project is submitted for academic purposes. DVWA and PentAGI are third-party projects and keep their own licenses.
