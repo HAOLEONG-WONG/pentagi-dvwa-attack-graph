@@ -56,17 +56,6 @@ All services share the `pentagi-network` Docker bridge (`172.19.0.0/24`).
 
 ## Repository structure
 
-## Deliverables
-
-| Task | File | Description |
-|---|---|---|
-| 1 | `model_selection.json` | Chosen LLM, token price, context size, justification |
-| 1 | `roe_document.pdf` | Rules of Engagement |
-| 2 | `docker-compose.yml` | DVWA, agent, Neo4j environment |
-| 2 | `agent_execution_log.json` | Every agent action, tokens, cumulative cost, outcome |
-| 3 | `logic_audit_report.pdf` | Cypher queries, graph screenshots, error analysis |
-| 4 | `defense_verification_report.pdf` | Code diffs, re-test results, conclusion |
-
 | Path | Contents |
 |---|---|
 | `docker-compose.yml` | DVWA, Neo4j, Graphiti, PentAGI, pgvector and scraper services |
@@ -77,6 +66,17 @@ All services share the `pentagi-network` Docker bridge (`172.19.0.0/24`).
 | `agent_execution_log.json` | Agent execution log |
 | `model_selection.json` | Model selection settings |
 | `Attachment/` | Supporting evidence and screenshots |
+
+## Deliverables
+
+| Task | File | Description |
+|---|---|---|
+| 1 | `model_selection.json` | Chosen LLM, token price, context size, justification |
+| 1 | `roe_document.pdf` | Rules of Engagement |
+| 2 | `docker-compose.yml` | DVWA, agent, Neo4j environment |
+| 2 | `agent_execution_log.json` | Every agent action, tokens, cumulative cost, outcome |
+| 3 | `logic_audit_report.pdf` | Cypher queries, graph screenshots, error analysis |
+| 4 | `defense_verification_report.pdf` | Code diffs, re-test results, conclusion |
 
 ## Getting started
 
