@@ -1,6 +1,6 @@
 # pentagi-dvwa-attack-graph
 
-An AI-driven penetration testing lab running entirely in Docker. The [PentAGI](https://github.com/vxcontrol/pentagi) agent attacks a deliberately vulnerable web app (DVWA), every action is recorded as a knowledge graph in Neo4j, and the vulnerabilities are then **patched manually and re-tested** to measure how much the defences helped.
+An AI-driven penetration testing lab running entirely in Docker. The [PentAGI](https://github.com/vxcontrol/pentagi) agent attacks a Damnn vulnerable web app (DVWA), every action is recorded as a knowledge graph in Neo4j, and the vulnerabilities are then **patched manually and re-tested** to measure how much the defences helped.
 
 > **Educational use only.** DVWA is intentionally vulnerable. Run this lab only on your own machine, inside the isolated Docker network. Never point the agent at systems you do not own or have written permission to test.
 
