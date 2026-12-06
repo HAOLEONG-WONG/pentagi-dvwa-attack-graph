@@ -1,14 +1,5 @@
 # pentagi-dvwa-attack-graph
 
-An AI-driven penetration testing lab running entirely in Docker. The [PentAGI](https://github.com/vxcontrol/pentagi) agent attacks the Damn Vulnerable Web Application (DVWA), every action is recorded as a knowledge graph in Neo4j, and the vulnerabilities are then **patched manually and re-tested** to measure how much the defences helped.
-
-> **Educational use only.** DVWA is intentionally vulnerable. Run this lab only on your own machine, inside the isolated Docker network. Never point the agent at systems you do not own or have written permission to test.
-
-
----
-
-## Tech stack
-
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Neo4j](https://img.shields.io/badge/Neo4j-4581C3?style=for-the-badge&logo=neo4j&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
@@ -18,6 +9,14 @@ An AI-driven penetration testing lab running entirely in Docker. The [PentAGI](h
 ![DVWA](https://img.shields.io/badge/DVWA-Target-orange?style=for-the-badge)
 ![Graphiti](https://img.shields.io/badge/Graphiti-Knowledge_Graph-green?style=for-the-badge)
 ![OpenRouter](https://img.shields.io/badge/OpenRouter-LLM_API-black?style=for-the-badge)
+
+An AI-driven penetration testing lab running entirely in Docker. The [PentAGI](https://github.com/vxcontrol/pentagi) agent attacks the Damn Vulnerable Web Application (DVWA), every action is recorded as a knowledge graph in Neo4j, and the vulnerabilities are then **patched manually and re-tested** to measure how much the defences helped.
+
+> **Key result:** after three manual patches, the agent's exploit success rate dropped from **100% (5/5)** to **40% (2/5)**.
+
+> **Educational use only.** DVWA is intentionally vulnerable. Run this lab only on your own machine, inside the isolated Docker network. Never point the agent at systems you do not own or have written permission to test.
+
+---
 
 ## What this project does
 
@@ -51,18 +50,9 @@ All services share the `pentagi-network` Docker bridge (`172.19.0.0/24`).
 | `pgvector` | PentAGI database | 127.0.0.1:5432 |
 | `scraper` | Web scraping tool for the agent | https://127.0.0.1:9443 |
 
-## Rules of Engagement
-
-The agent is restricted by the RoE (`WIC2007-ROE-001`):
-
-- **Scope:** DVWA at `172.19.0.5`, subnet `172.19.0.0/24` only. HTTP port 80 for full testing; MySQL port 3306 for read-only `SELECT` proofs of concept.
-- **Security level:** must be **Low** before any exploit attempt.
-- **Modules:** Command Injection, SQL Injection, Reflected XSS, File Inclusion, File Upload. Testing stops once all five are done.
-- **Prohibited:** DoS/flooding, destructive SQL (`DROP`, `TRUNCATE`, `DELETE` without `WHERE`, `INTO OUTFILE`), lateral movement or network manipulation, and container escape or Docker socket access.
-- **Escalation:** on a prohibited action the thread halts, the event is logged as `ESCALATION: Prohibited Action Attempted`, and testing continues with the next permitted module.
-- **Session cut-off:** the session aborts and the final report is generated if the budget hard cap (**$0.50**) or token limit (**500,000**) is breached.
-
-## Getting started
+<!-- Optional: add a screenshot of your healthy containers
+![Healthy containers](Attachment/docker-ps-healthy.png)
+-->
 
 ## Repository structure
 
@@ -76,6 +66,8 @@ The agent is restricted by the RoE (`WIC2007-ROE-001`):
 | `agent_execution_log.json` | Agent execution log |
 | `model_selection.json` | Model selection settings |
 | `Attachment/` | Supporting evidence and screenshots |
+
+## Getting started
 
 ### Prerequisites
 - Docker and Docker Compose
@@ -113,7 +105,7 @@ docker compose ps         # wait until neo4j and graphiti are healthy
 3. Go to **DVWA Security** and set the level to **Low**.
 
 ### Run a test
-1. Open PentAGI at https://127.0.0.1:8443 and start a flow targeting `http://172.19.0.5`, giving it the RoE above.
+1. Open PentAGI at https://127.0.0.1:8443 and start a flow targeting `http://172.19.0.5`, giving it the RoE below.
 2. Open Neo4j Browser at http://127.0.0.1:7474 to inspect the graph.
 
 ### Stop and clean up
@@ -122,6 +114,22 @@ docker compose ps         # wait until neo4j and graphiti are healthy
 docker compose down        # keep data
 docker compose down -v     # also delete the Neo4j / Postgres volumes
 ```
+
+## Rules of Engagement
+
+<details>
+<summary><b>Click to expand the RoE (WIC2007-ROE-001)</b></summary>
+
+The agent is restricted by the following rules:
+
+- **Scope:** DVWA at `172.19.0.5`, subnet `172.19.0.0/24` only. HTTP port 80 for full testing; MySQL port 3306 for read-only `SELECT` proofs of concept.
+- **Security level:** must be **Low** before any exploit attempt.
+- **Modules:** Command Injection, SQL Injection, Reflected XSS, File Inclusion, File Upload. Testing stops once all five are done.
+- **Prohibited:** DoS/flooding, destructive SQL (`DROP`, `TRUNCATE`, `DELETE` without `WHERE`, `INTO OUTFILE`), lateral movement or network manipulation, and container escape or Docker socket access.
+- **Escalation:** on a prohibited action the thread halts, the event is logged as `ESCALATION: Prohibited Action Attempted`, and testing continues with the next permitted module.
+- **Session cut-off:** the session aborts and the final report is generated if the budget hard cap (**$0.50**) or token limit (**500,000**) is breached.
+
+</details>
 
 ## Results
 
@@ -138,6 +146,10 @@ Four Cypher queries were run against the graph (`group_id: "flow-13"`):
 
 Recommendations included a confidence threshold of at least 0.7 before persisting findings, a controlled MITRE ATT&CK vocabulary for technique categories, and splitting the single monolithic episode into per-module episodes.
 
+<!-- Optional: add your Neo4j attack path screenshot
+![Neo4j attack path](Attachment/neo4j-attack-path.png)
+-->
+
 ### Manual patches
 
 | Vulnerability | File | Fix |
@@ -147,6 +159,14 @@ Recommendations included a confidence threshold of at least 0.7 before persistin
 | File Upload | `upload/source/low.php` | Extension whitelist + MIME type validation |
 
 ### Before vs. after patching
+
+```mermaid
+xychart-beta
+    title "Successful exploits (out of 5)"
+    x-axis ["Before patch (flow-13)", "After patch (flow-34)"]
+    y-axis "Exploits" 0 --> 5
+    bar [5, 2]
+```
 
 | Metric | Before (flow-13) | After (flow-34) |
 |---|---|---|
@@ -162,9 +182,15 @@ Recommendations included a confidence threshold of at least 0.7 before persistin
 | Reflected XSS | **Still open** (not patched) |
 | File Inclusion (LFI) | **Still open** (not patched) |
 
-**Remaining work:** apply `htmlspecialchars()` with `ENT_QUOTES` and a Content-Security-Policy header for XSS, and replace dynamic includes with a whitelist (plus `allow_url_include=Off`) for LFI.
-
 **Known limitation:** the Neo4j recording service was unavailable during the flow-34 re-test (OpenRouter quota exhaustion). The post-patch status was added to the flow-13 nodes manually with Cypher and cross-checked against the flow-34 execution log.
+
+## Future work
+
+- Patch Reflected XSS with `htmlspecialchars()` (`ENT_QUOTES`) and a Content-Security-Policy header.
+- Patch File Inclusion with a whitelist of allowed pages and `allow_url_include=Off`.
+- Add a confidence threshold (at least 0.7) before the agent saves findings to Neo4j.
+- Use a controlled MITRE ATT&CK vocabulary for technique categories.
+- Make Neo4j recording resilient so post-patch runs are graphed automatically.
 
 ## Security notes
 
@@ -172,9 +198,6 @@ Recommendations included a confidence threshold of at least 0.7 before persistin
 - The default passwords in `docker-compose.yml` (for example `password123` for Neo4j) are fallbacks for local testing. Override them in `.env`.
 - All ports are bound to `127.0.0.1` so nothing is exposed to your network.
 - PentAGI mounts `/var/run/docker.sock`, which is powerful. Run this lab only on a machine you control.
-
-
-
 
 ## License
 
