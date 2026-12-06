@@ -163,7 +163,15 @@ Recommendations included a confidence threshold of at least 0.7 before persistin
 
 ## Tech stack
 
-PentAGI · DVWA · Neo4j 5.26 · Graphiti · PostgreSQL (pgvector) · Docker Compose · Cypher · sqlmap · PHP
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Neo4j](https://img.shields.io/badge/Neo4j-4581C3?style=for-the-badge&logo=neo4j&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
+![Kali Linux](https://img.shields.io/badge/Kali_Linux-557C94?style=for-the-badge&logo=kalilinux&logoColor=white)
+![PentAGI](https://img.shields.io/badge/PentAGI-AI_Agent-red?style=for-the-badge)
+![DVWA](https://img.shields.io/badge/DVWA-Target-orange?style=for-the-badge)
+![Graphiti](https://img.shields.io/badge/Graphiti-Knowledge_Graph-green?style=for-the-badge)
+![OpenRouter](https://img.shields.io/badge/OpenRouter-LLM_API-black?style=for-the-badge)
 
 
 ## License
