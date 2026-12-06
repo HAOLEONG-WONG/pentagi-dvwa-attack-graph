@@ -4,7 +4,6 @@ An AI-driven penetration testing lab running entirely in Docker. The [PentAGI](h
 
 > **Educational use only.** DVWA is intentionally vulnerable. Run this lab only on your own machine, inside the isolated Docker network. Never point the agent at systems you do not own or have written permission to test.
 
-Built for **WIC2007 – Ethical Hacking & Penetration Testing**, Universiti Malaya.
 
 ---
 
@@ -166,9 +165,6 @@ Recommendations included a confidence threshold of at least 0.7 before persistin
 
 PentAGI · DVWA · Neo4j 5.26 · Graphiti · PostgreSQL (pgvector) · Docker Compose · Cypher · sqlmap · PHP
 
-## Author
-
-Wong Hao Leong, WIC2007, Universiti Malaya
 
 ## License
 
