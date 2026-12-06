@@ -60,7 +60,7 @@ The agent is restricted by the RoE (`WIC2007-ROE-001`):
 ### Setup
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/pentagi-dvwa-attack-graph.git
+git clone https://github.com/HAOLEONG-WONG/pentagi-dvwa-attack-graph.git
 cd pentagi-dvwa-attack-graph
 
 cp .env.example .env      # then edit .env
