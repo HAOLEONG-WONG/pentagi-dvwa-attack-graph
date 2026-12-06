@@ -1,6 +1,6 @@
 # pentagi-dvwa-attack-graph
 
-An AI-driven penetration testing lab running entirely in Docker. The [PentAGI](https://github.com/vxcontrol/pentagi) agent attacks a Damnn vulnerable web app (DVWA), every action is recorded as a knowledge graph in Neo4j, and the vulnerabilities are then **patched manually and re-tested** to measure how much the defences helped.
+An AI-driven penetration testing lab running entirely in Docker. The [PentAGI](https://github.com/vxcontrol/pentagi) agent attacks the Damn Vulnerable Web Application (DVWA), every action is recorded as a knowledge graph in Neo4j, and the vulnerabilities are then **patched manually and re-tested** to measure how much the defences helped.
 
 > **Educational use only.** DVWA is intentionally vulnerable. Run this lab only on your own machine, inside the isolated Docker network. Never point the agent at systems you do not own or have written permission to test.
 
@@ -52,6 +52,19 @@ The agent is restricted by the RoE (`WIC2007-ROE-001`):
 - **Session cut-off:** the session aborts and the final report is generated if the budget hard cap (**$0.50**) or token limit (**500,000**) is breached.
 
 ## Getting started
+
+## Repository structure
+
+| Path | Contents |
+|---|---|
+| `docker-compose.yml` | DVWA, Neo4j, Graphiti, PentAGI, pgvector and scraper services |
+| `.env.example` | Placeholder environment variables (copy to `.env`) |
+| `conf/openrouter.provider.yaml` | LLM provider configuration |
+| `dvwa patch source code/` | Patched PHP files (SQLi, command injection, file upload) |
+| `orchestration script&prompt/` | Agent orchestration script and prompts |
+| `agent_execution_log.json` | Agent execution log |
+| `model_selection.json` | Model selection settings |
+| `Attachment/` | Supporting evidence and screenshots |
 
 ### Prerequisites
 - Docker and Docker Compose
